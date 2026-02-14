@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Araling Panlipunan Quiz</title>
+<style>
+body {
+  font-family: Arial;
+  background-color: #f4f6f9;
+  padding: 20px;
+}
+.quiz-container {
+  background: white;
+  padding: 20px;
+  border-radius: 10px;
+  max-width: 600px;
+  margin: auto;
+  box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+button {
+  background-color: #2c3e50;
+  color: white;
+  padding: 10px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+button:hover {
+  background-color: #34495e;
+}
+</style>
+</head>
+<body>
+
+<div class="quiz-container">
+<h2>Araling Panlipunan Quiz</h2>
+
+<p>1. Kailan ginanap ang Kumperensiya ng Bandung?</p>
+<input type="radio" name="q1" value="A"> 1945<br>
+<input type="radio" name="q1" value="B"> 1955<br>
+<input type="radio" name="q1" value="C"> 1965<br>
+
+<p>2. Ano ang layunin ng ASEAN?</p>
+<input type="radio" name="q2" value="A"> Palakasin ang kooperasyong rehiyonal<br>
+<input type="radio" name="q2" value="B"> Magpalawak ng kolonyalismo<br>
+<input type="radio" name="q2" value="C"> Magkaroon ng digmaan<br>
+
+<p>3. Sino ang unang Pangulo ng Pilipinas?</p>
+<input type="radio" name="q3" value="A"> Manuel L. Quezon<br>
+<input type="radio" name="q3" value="B"> Emilio Aguinaldo<br>
+<input type="radio" name="q3" value="C"> Jose Rizal<br><br>
+
+<button onclick="checkAnswers()">Submit</button>
+
+<p id="result"></p>
+</div>
+
+<script>
+function checkAnswers() {
+  let score = 0;
+
+  let q1 = document.querySelector('input[name="q1"]:checked');
+  let q2 = document.querySelector('input[name="q2"]:checked');
+  let q3 = document.querySelector('input[name="q3"]:checked');
+
+  if(q1 && q1.value === "B") score++;
+  if(q2 && q2.value === "A") score++;
+  if(q3 && q3.value === "B") score++;
+
+  document.getElementById("result").innerHTML =
+    "Your Score: " + score + " / 3";
+}
+</script>
+
+</body>
+</html>
